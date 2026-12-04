@@ -45,8 +45,8 @@ importers:
         specifier: ^0.18.0
         version: 0.18.0(@solana/kit@8.6.0(typescript@6.0.3))
       '@solana-program/token-2022':
-        specifier: ^0.20.1
-        version: 0.20.1(@solana/kit@8.6.0(typescript@6.0.3))(@solana/sysvars@8.6.0(typescript@6.0.3))
+        specifier: ^0.20.2
+        version: 0.20.2(@solana/kit@8.6.0(typescript@6.0.3))(@solana/sysvars@8.6.0(typescript@6.0.3))
       '@solana/program-client-core':
         specifier: ^8.6.0
         version: 8.6.0(typescript@6.0.3)
@@ -768,8 +768,8 @@ packages:
     peerDependencies:
       '@solana/kit': ^8.5.0
 
-  '@solana-program/token-2022@0.20.1':
-    resolution: {integrity: sha512-HTQ5vLr/WmKMYJHDfUlZYD7qwJUebso6B7fI0JmdPZTP2Ol+NfgZ/2KTWQNvpjLsBHvn7ex1T9bjyzsqJSlCgA==}
+  '@solana-program/token-2022@0.20.2':
+    resolution: {integrity: sha512-IjKcf7VB0b9F8Zpc6vyJpgL84X67bDr83ruJFEOtoDq+CdZk7enaMdF9jx8bX98mo6WiGyQaIQ4CymL+gmWKtg==}
     peerDependencies:
       '@solana/kit': ^8.5.0
       '@solana/sysvars': ^8.0.0
@@ -2248,7 +2248,7 @@ snapshots:
     dependencies:
       '@solana/kit': 8.6.0(typescript@6.0.3)
 
-  '@solana-program/token-2022@0.20.1(@solana/kit@8.6.0(typescript@6.0.3))(@solana/sysvars@8.6.0(typescript@6.0.3))':
+  '@solana-program/token-2022@0.20.2(@solana/kit@8.6.0(typescript@6.0.3))(@solana/sysvars@8.6.0(typescript@6.0.3))':
     dependencies:
       '@solana-program/record': 0.6.0(@solana/kit@8.6.0(typescript@6.0.3))
       '@solana-program/system': 0.16.0(@solana/kit@8.6.0(typescript@6.0.3))
