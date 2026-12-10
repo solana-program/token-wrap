@@ -143,16 +143,20 @@ If the current wrapped mint config does not suit your needs, please fork! A few 
 
 ### Building and Testing
 
-1. **Build the Program:**
+1. **Build the Programs:**
+
+   The tests load the token-wrap program and the two test programs from `target/deploy/`, so build all three:
 
    ```bash
-   pnpm programs:build
+   make build-sbf-program
+   make build-sbf-program-test-metadata-owner
+   make build-sbf-program-test-transfer-hook
    ```
 
 2. **Run Tests:**
 
    ```bash
-   pnpm programs:test
+   make test-program
    ```
 
 ## License
