@@ -189,7 +189,7 @@ impl<'a> SyncToSplTokenBuilder<'a> {
                 mollusk_svm::program::create_program_account_loader_v3(&mpl_token_metadata::ID),
             ),
             mollusk_svm::program::keyed_account_for_system_program(),
-            self.mollusk.sysvars.keyed_account_for_rent_sysvar(),
+            self.mollusk.sysvars().keyed_account_for_rent_sysvar(),
         ];
 
         if let Some(metadata) = self.source_metadata.as_ref() {
