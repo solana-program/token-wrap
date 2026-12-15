@@ -126,7 +126,7 @@ fn test_fail_incorrect_metaplex_program_id() {
         unwrapped_mint.pair(),
         fake_program.pair(),
         mollusk_svm::program::keyed_account_for_system_program(),
-        mollusk.sysvars.keyed_account_for_rent_sysvar(),
+        mollusk.sysvars().keyed_account_for_rent_sysvar(),
     ];
 
     mollusk.process_and_validate_instruction(
@@ -199,7 +199,7 @@ fn test_fail_owner_program_mismatch() {
             create_program_account_loader_v3(&mpl_token_metadata::ID),
         ),
         mollusk_svm::program::keyed_account_for_system_program(),
-        mollusk.sysvars.keyed_account_for_rent_sysvar(),
+        mollusk.sysvars().keyed_account_for_rent_sysvar(),
         source_metadata.pair(),
         wrong_owner_program.pair(),
     ];

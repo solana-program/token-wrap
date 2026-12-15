@@ -564,7 +564,7 @@ fn test_end_to_end_close_mint_case() {
         (
             wrapped_mint_address,
             Account {
-                lamports: mollusk.sysvars.rent.minimum_balance(
+                lamports: mollusk.sysvars().rent.minimum_balance(
                     ExtensionType::try_calculate_account_len::<Mint>(&[
                         ConfidentialTransferMint,
                         MetadataPointer,
@@ -578,7 +578,7 @@ fn test_end_to_end_close_mint_case() {
             backpointer_address,
             Account {
                 lamports: mollusk
-                    .sysvars
+                    .sysvars()
                     .rent
                     .minimum_balance(std::mem::size_of::<Backpointer>()),
                 ..Default::default()
