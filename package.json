@@ -11,7 +11,7 @@
         "@solana/sysvars": "^8.6.0",
         "@types/node": "^26.6.12",
         "codama": "^1.11.1",
-        "tsx": "^4.23.15",
+        "tsx": "^4.23.16",
         "typescript": "^6.0.3"
     },
     "engines": {
