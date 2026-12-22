@@ -21,8 +21,8 @@ importers:
         specifier: 0.0.7
         version: 0.0.7(prettier@3.9.4)
       '@solana/sysvars':
-        specifier: ^8.6.0
-        version: 8.6.0(typescript@7.1.2)
+        specifier: ^8.7.0
+        version: 8.7.0(typescript@7.1.2)
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
