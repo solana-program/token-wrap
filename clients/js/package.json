@@ -57,7 +57,7 @@
         "@solana/kit": "^8.7.0",
         "@tsconfig/strictest": "^2.0.8",
         "@types/node": "^26.6.12",
-        "oxfmt": "^0.83.0",
+        "oxfmt": "^0.84.0",
         "oxlint": "^1.98.0",
         "tsup": "^9.0.0",
         "tsx": "^4.23.16",
