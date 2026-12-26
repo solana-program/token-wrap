@@ -11210,6 +11210,7 @@ dependencies = [
  "serde_json",
  "serde_with",
  "serial_test",
+ "solana-account",
  "solana-clap-v3-utils",
  "solana-cli-config",
  "solana-cli-output",
@@ -11231,11 +11232,15 @@ dependencies = [
  "solana-transaction",
  "solana-zk-sdk-pod",
  "spl-associated-token-account-interface 3.0.0",
+ "spl-tlv-account-resolution",
  "spl-token",
+ "spl-token-2022",
  "spl-token-2022-interface 4.0.0",
  "spl-token-metadata-interface",
  "spl-token-wrap",
+ "spl-transfer-hook-interface",
  "tempfile",
+ "test-transfer-hook",
  "tokio",
 ]
 

@@ -397,3 +397,33 @@ pub async fn test_wrap_with_multisig(env: &TestEnv) {
     )
     .await;
 }
+
+pub async fn test_wrap_sign_only_offline(env: &TestEnv) {
+    let output = Command::new(TOKEN_WRAP_CLI_BIN)
+        .args([
+            "wrap",
+            "-C",
+            &env.config_file_path,
+            // Nothing listens here, so every request fails
+            "--url",
+            "http://127.0.0.1:1",
+            &Pubkey::new_unique().to_string(),
+            &spl_token::id().to_string(),
+            "50",
+            "--unwrapped-mint",
+            &Pubkey::new_unique().to_string(),
+            "--unwrapped-token-program",
+            &spl_token_2022_interface::id().to_string(),
+            "--blockhash",
+            &Pubkey::new_unique().to_string(),
+            "--sign-only",
+            "--output",
+            "json",
+        ])
+        .output()
+        .unwrap();
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(output.status.success(), "{stderr}");
+    assert!(stderr.contains("Failed to add transfer hook accounts"));
+    assert_eq!(extract_signers(&output.stdout).len(), 1);
+}

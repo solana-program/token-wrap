@@ -1,4 +1,5 @@
 use {
+    crate::common::test_transfer_hook::transfer_hook_accounts,
     mpl_token_metadata::{
         accounts::Metadata as MetaplexMetadata, instructions::CreateV1Builder, types::TokenStandard,
     },
@@ -49,7 +50,14 @@ pub async fn start_validator() -> (TestValidator, Keypair) {
             program_path: PathBuf::from("../../program/tests/fixtures/mpl_token_metadata.so"),
             upgrade_authority: Pubkey::default(),
         },
+        UpgradeableProgramInfo {
+            program_id: test_transfer_hook::id(),
+            loader: bpf_loader_upgradeable::id(),
+            program_path: PathBuf::from("../../target/deploy/test_transfer_hook.so"),
+            upgrade_authority: Pubkey::default(),
+        },
     ]);
+    test_validator_genesis.add_accounts(transfer_hook_accounts());
 
     test_validator_genesis.start_async().await
 }
@@ -275,7 +283,7 @@ pub async fn mint_to(
     amount: u64,
 ) {
     let tx = Transaction::new_signed_with_payer(
-        &[spl_token::instruction::mint_to(
+        &[spl_token_2022_interface::instruction::mint_to(
             token_program,
             mint,
             token_account,

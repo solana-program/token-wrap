@@ -3,10 +3,12 @@ use {
     clap::ArgMatches,
     solana_clap_v3_utils::keypair::pubkey_from_path,
     solana_client::nonblocking::rpc_client::RpcClient,
+    solana_instruction::Instruction,
     solana_presigner::Presigner,
     solana_pubkey::Pubkey,
     solana_signature::Signature,
     solana_transaction::Transaction,
+    spl_token_2022::offchain::add_extra_account_metas,
     spl_token_2022_interface::{
         extension::{PodStateWithExtensions, StateWithExtensions},
         pod::PodAccount,
@@ -96,6 +98,35 @@ pub async fn get_mint_for_token_account(
 pub async fn get_account_owner(rpc_client: &RpcClient, account: &Pubkey) -> Result<Pubkey, Error> {
     let owner = rpc_client.get_account(account).await?.owner;
     Ok(owner)
+}
+
+/// Adds the accounts required to transfer the unwrapped tokens if their mint
+/// has a transfer hook
+pub async fn add_transfer_hook_accounts(
+    rpc_client: &RpcClient,
+    instruction: &mut Instruction,
+    source: &Pubkey,
+    unwrapped_mint: &Pubkey,
+    destination: &Pubkey,
+    authority: &Pubkey,
+    amount: u64,
+) -> Result<(), Error> {
+    add_extra_account_metas(
+        instruction,
+        source,
+        unwrapped_mint,
+        destination,
+        authority,
+        amount,
+        |address| async move {
+            let response = rpc_client
+                .get_account_with_commitment(&address, rpc_client.commitment())
+                .await?;
+            Ok(response.value.map(|account| account.data))
+        },
+    )
+    .await
+    .map_err(|e| format!("Failed to add transfer hook accounts for {unwrapped_mint}: {e}").into())
 }
 
 pub async fn assert_mint_account(

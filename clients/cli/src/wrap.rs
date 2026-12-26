@@ -1,8 +1,8 @@
 use {
     crate::{
         common::{
-            get_account_owner, get_mint_for_token_account, parse_presigner, parse_pubkey,
-            parse_token_program, process_transaction,
+            add_transfer_hook_accounts, get_account_owner, get_mint_for_token_account,
+            parse_presigner, parse_pubkey, parse_token_program, process_transaction,
         },
         config::Config,
         output::{format_output, println_display},
@@ -262,7 +262,7 @@ pub async fn command_wrap(
         &args.wrapped_token_program,
     );
 
-    let instruction = wrap(
+    let mut instruction = wrap(
         &spl_token_wrap::id(),
         &recipient_token_account,
         &wrapped_mint_address,
@@ -276,6 +276,25 @@ pub async fn command_wrap(
         &multisig_pubkeys.iter().collect::<Vec<&Pubkey>>(),
         args.amount,
     );
+
+    // Only Token-2022 mints can have a transfer hook
+    if unwrapped_token_program == spl_token_2022_interface::id() {
+        let result = add_transfer_hook_accounts(
+            &config.rpc_client,
+            &mut instruction,
+            &args.unwrapped_token_account,
+            &unwrapped_mint,
+            &escrow_account,
+            &transfer_authority_signer.pubkey(),
+            args.amount,
+        )
+        .await;
+        match result {
+            // Signing must also work offline
+            Err(err) if args.sign_only => eprintln!("Warning: {err}"),
+            result => result?,
+        }
+    }
 
     let blockhash = if let Some(hash) = args.blockhash {
         hash
