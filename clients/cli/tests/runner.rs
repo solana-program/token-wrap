@@ -2,8 +2,8 @@ use {
     crate::common::{
         helpers::setup_test_env, test_close_stuck_escrow::*, test_confidential_transfers::*,
         test_create_escrow_account::*, test_create_mint::*, test_pdas::*,
-        test_sync_metadata_to_spl_token::*, test_sync_metadata_to_token2022::*, test_unwrap::*,
-        test_wrap::*,
+        test_sync_metadata_to_spl_token::*, test_sync_metadata_to_token2022::*,
+        test_transfer_hook::*, test_unwrap::*, test_wrap::*,
     },
     libtest_mimic::{Arguments, Trial},
 };
@@ -50,6 +50,7 @@ async fn main() {
         async_trial!(test_sync_from_token2022_with_external_metaplex_pointer, env),
         async_trial!(test_sync_from_token2022_without_pointer_fallback, env),
         async_trial!(test_fail_sync_from_invalid_mint_owner, env),
+        async_trial!(test_wrap_and_unwrap_with_transfer_hook, env),
         async_trial!(test_unwrap_single_signer_with_defaults, env),
         async_trial!(test_unwrap_single_signer_with_optional_flags, env),
         async_trial!(test_unwrap_fail_invalid_wrapped_token_program, env),
@@ -59,6 +60,7 @@ async fn main() {
         async_trial!(test_wrap_single_signer_with_defaults, env),
         async_trial!(test_wrap_single_signer_with_optional_flags, env),
         async_trial!(test_wrap_with_multisig, env),
+        async_trial!(test_wrap_sign_only_offline, env),
     ];
 
     libtest_mimic::run(&args, tests).exit();

@@ -34,6 +34,7 @@ spl-associated-token-account-interface = { workspace = true }
 spl-token = { workspace = true }
 spl-token-metadata-interface = { workspace = true }
 spl-token-wrap = { workspace = true }
+spl-token-2022 = { workspace = true }
 spl-token-2022-interface = { workspace = true }
 tokio = { workspace = true }
 
@@ -42,12 +43,16 @@ bytemuck = { workspace = true }
 libtest-mimic = { workspace = true }
 serde_json = { workspace = true }
 serial_test = { workspace = true }
+solana-account = { workspace = true }
 solana-keypair = { workspace = true }
 solana-nullable = { workspace = true }
 solana-sdk-ids = { workspace = true }
 solana-test-validator = { workspace = true }
 solana-zk-sdk-pod = { workspace = true }
+spl-tlv-account-resolution = { workspace = true }
+spl-transfer-hook-interface = { workspace = true }
 tempfile = { workspace = true }
+test-transfer-hook = { workspace = true }
 
 [[bin]]
 name = "spl-token-wrap"
